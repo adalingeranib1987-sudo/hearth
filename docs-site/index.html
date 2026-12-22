@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hearth — Open-Source Moderated Video Communities</title>
+    <meta
+      name="description"
+      content="Hearth is an open-source, safety-first interest-based video social discovery platform for Android, iOS, and the web, built with Flutter, Next.js, Supabase, PostgreSQL, and LiveKit SFU."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Hearth Home">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span>Hearth</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#communities">Communities</a>
+          <a href="#architecture">Omegle vs. Hearth</a>
+          <a href="#deploy">Deploy Open Source</a>
+          <a href="#docs">Documentation</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            class="btn btn-icon"
+            type="button"
+            aria-label="Toggle dark and light theme"
+            title="Toggle theme"
+          >
+            ◐
+          </button>
+          <a
+            class="btn btn-primary"
+            href="https://github.com/adalingeranib1987-sudo/hearth"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">MIT Open Source · Flutter · Next.js · Supabase · LiveKit</span>
+          <h1>Interest-based video communities, built for safety and real conversation.</h1>
+          <p>
+            Hearth combines the effortless rhythm of classic interest-tag video
+            chat — a fast Live Lounge, split video with side chat, and one-tap
+            room rotation — with moderated communities, camera-off lobbies,
+            consent-based connections, and Google Sign-In.
+          </p>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/adalingeranib1987-sudo/hearth"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Explore Source Code
+            </a>
+            <a class="btn btn-secondary" href="#deploy">Self-Host with Docker</a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/adalingeranib1987-sudo/hearth/actions"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              CI &amp; APK Builds
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img
+            src="./images/salon.jpg"
+            alt="Small cozy living-room film discussion community gathered in warm natural light"
+          />
+          <div class="hero-caption">
+            <span><strong>Moderated Video Salon</strong> · Pre-join mic &amp; camera off</span>
+            <span>LiveKit SFU</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="communities" class="section">
+        <div class="section-head">
+          <h2>Designed for thoughtful communities (100–500 → 50k+ users)</h2>
+          <p>
+            14 complete modules across Android, iOS, and Web — including Google
+            Sign-In, Interest-Matched Live Lounge, real-time room chat,
+            invitations, blocking, privacy controls, self-service account
+            deletion, and an RBAC-protected <code>/admin</code> moderation
+            console.
+          </p>
+        </div>
+        <div class="gallery">
+          <article class="card">
+            <img
+              src="./images/salon.jpg"
+              alt="Film discussion salon community cover"
+            />
+            <div class="card-body">
+              <h3>Film &amp; Storytelling Salons</h3>
+              <p>
+                Scheduled and live group video discussions gated by active
+                community membership and versioned guidelines.
+              </p>
+            </div>
+          </article>
+          <article class="card">
+            <img
+              src="./images/books.jpg"
+              alt="Minimalist book club and creative writing table"
+            />
+            <div class="card-body">
+              <h3>Books, Craft &amp; Quiet Study</h3>
+              <p>
+                Split-screen LiveKit video paired with persistent,
+                moderated, block-filtered room text chat via Supabase Realtime.
+              </p>
+            </div>
+          </article>
+          <article class="card">
+            <img
+              src="./images/trails.jpg"
+              alt="Sunlit mountain ridge hiking trail at golden hour"
+            />
+            <div class="card-body">
+              <h3>Outdoors &amp; Local Circles</h3>
+              <p>
+                Consent-based invitations and canonical symmetric connections so
+                meaningful friendships continue safely beyond one call.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="section-head">
+          <h2>How Omegle Was Made — And How Hearth Improves It</h2>
+          <p>
+            Classic Omegle proved people love fast interest-matched video + chat
+            and a one-tap “Next” button. Hearth keeps that exact UX magic while
+            replacing the unsafe parts that led to Omegle’s shutdown.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Classic Omegle</th>
+                <th>Hearth Open-Source Architecture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Matchmaking</strong></td>
+                <td>Unrestricted anonymous stranger queue</td>
+                <td>Safe Interest-Matched <code>/lounge</code> via <code>find_matching_rooms()</code> RPC</td>
+              </tr>
+              <tr>
+                <td><strong>Video Transport</strong></td>
+                <td>Direct P2P WebRTC (exposes participant IPs)</td>
+                <td>LiveKit SFU with 15-min server-signed JWT &amp; hidden IPs</td>
+              </tr>
+              <tr>
+                <td><strong>Entry Privacy</strong></td>
+                <td>Immediate camera exposure</td>
+                <td>Pre-join lobby with mic &amp; camera default <strong>OFF</strong></td>
+              </tr>
+              <tr>
+                <td><strong>In-Room UX</strong></td>
+                <td>Split video + side chat + Next button</td>
+                <td>Split video + real-time <code>room_id</code> chat + one-tap Next Room</td>
+              </tr>
+              <tr>
+                <td><strong>Moderation</strong></td>
+                <td>Minimal / reactive</td>
+                <td>RLS on 20/20 tables, immutable audit log &amp; <code>/admin</code> console</td>
+              </tr>
+              <tr>
+                <td><strong>Identity</strong></td>
+                <td>Anonymous (trivial ban evasion)</td>
+                <td>Supabase Auth (Email + Google OAuth) &amp; persistent suspensions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="deploy" class="section">
+        <div class="section-head">
+          <h2>Deploy Live Using 100% Open-Source Tooling</h2>
+          <p>
+            GitHub Pages serves this public overview site directly. To run the
+            live dynamic web app, video rooms, and database, pick any option
+            below:
+          </p>
+        </div>
+        <div class="deploy-grid">
+          <div class="deploy-card">
+            <h3>1. Docker Compose (Self-Host)</h3>
+            <p>
+              Runs open-source <strong>LiveKit Server</strong> + Hearth
+              <strong>Next.js 15</strong> production container locally or on any
+              Linux VPS.
+            </p>
+            <pre><code>git clone https://github.com/adalingeranib1987-sudo/hearth.git
+cd hearth
+cp .env.example .env
+docker compose up --build</code></pre>
+          </div>
+          <div class="deploy-card">
+            <h3>2. One-Click Cloud (Free Tiers)</h3>
+            <p>
+              Deploy <code>render.yaml</code> on Render (or Railway/Fly.io),
+              connect a free <strong>Supabase</strong> project (migrations
+              <code>0001</code>–<code>0006</code>), and add free
+              <strong>LiveKit Cloud</strong> keys.
+            </p>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/09-SETUP-AND-ENV.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read Setup Guide
+            </a>
+          </div>
+          <div class="deploy-card">
+            <h3>3. Android APK &amp; iOS Source</h3>
+            <p>
+              GitHub Actions runs PostgreSQL 16 RLS tests, Next.js build checks,
+              and Flutter analyze/test on every push. Tag <code>v*</code> to
+              publish an Android APK release.
+            </p>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/adalingeranib1987-sudo/hearth/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Releases
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="docs" class="section">
+        <div class="section-head">
+          <h2>Complete Engineering Documentation</h2>
+          <p>
+            Verified locally: <strong>68/68</strong> PostgreSQL 16 RLS tests,
+            <strong>25/25</strong> Web Vitest tests, <strong>25/25</strong>
+            Flutter tests, Next.js 15 production build (19 routes), and Android
+            debug APK compiled cleanly.
+          </p>
+        </div>
+        <div class="docs-grid">
+          <a class="doc-link" href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/01-PRD.md" target="_blank" rel="noopener noreferrer">01 · Product Requirements →</a>
+          <a class="doc-link" href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/02-ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">02 · System Architecture →</a>
+          <a class="doc-link" href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/03-DATABASE-SCHEMA.md" target="_blank" rel="noopener noreferrer">03 · Database Schema →</a>
+          <a class="doc-link" href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/04-API-SPECIFICATION.md" target="_blank" rel="noopener noreferrer">04 · API Specification →</a>
+          <a class="doc-link" href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/05-UI-DESIGN-SYSTEM.md" target="_blank" rel="noopener noreferrer">05 · UI Design System →</a>
+          <a class="doc-link" href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/06-DEVELOPMENT-ROADMAP.md" target="_blank" rel="noopener noreferrer">06 · Development Roadmap →</a>
+          <a class="doc-link" href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/07-SECURITY-PRIVACY.md" target="_blank" rel="noopener noreferrer">07 · Security &amp; Privacy →</a>
+          <a class="doc-link" href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/08-MODERATION-PLAYBOOK.md" target="_blank" rel="noopener noreferrer">08 · Moderation Playbook →</a>
+          <a class="doc-link" href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/09-SETUP-AND-ENV.md" target="_blank" rel="noopener noreferrer">09 · Setup &amp; Env Guide →</a>
+          <a class="doc-link" href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/10-TEST-PLAN-AND-REPORT.md" target="_blank" rel="noopener noreferrer">10 · Test &amp; Audit Report →</a>
+          <a class="doc-link" href="https://github.com/adalingeranib1987-sudo/hearth/blob/main/docs/11-OMEGLE-VS-HEARTH-DESIGN.md" target="_blank" rel="noopener noreferrer">11 · Omegle vs. Hearth →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>MIT Licensed Open-Source Software · Hearth</span>
+        <a
+          href="https://github.com/adalingeranib1987-sudo/hearth"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          github.com/adalingeranib1987-sudo/hearth
+        </a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const root = document.documentElement;
+        const btn = document.getElementById("theme-toggle");
+        const saved = localStorage.getItem("hearth-site-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          root.setAttribute("data-theme", "dark");
+        }
+        btn?.addEventListener("click", function () {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          localStorage.setItem("hearth-site-theme", next);
+        });
+      })();
+    </script>
+  </body>
+</html>

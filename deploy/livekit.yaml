@@ -1,0 +1,16 @@
+# Self-hosted LiveKit SFU configuration for Hearth
+# Replace API keys via LIVEKIT_KEYS env var in docker-compose.yml
+port: 7880
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  use_external_ip: true
+
+logging:
+  level: info
+  json: true
+
+room:
+  auto_create: false       # Only server-authorized rooms may be created
+  empty_timeout: 300       # Close empty rooms after 5 minutes
+  max_participants: 50
